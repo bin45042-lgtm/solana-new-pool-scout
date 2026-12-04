@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana New-Pool Scout · grounded daily screening of new Solana DEX pools</title>
+<meta name="description" content="An autonomous agent that screens brand-new Solana DEX pools against editable rules using CoinGecko onchain data and Solana RPC. Every verdict has a reason, every figure has a source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="logo">◎</span><div><b>Solana New-Pool Scout</b><small>autonomous screening agent</small></div></div>
+    <nav>
+      <a href="#brief">Brief</a><a href="#decisions">Decisions</a><a href="#recheck">Re-check</a><a href="#rules">Rules</a><a href="#check">Check a pool</a>
+    </nav>
+    <a class="attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data provided by <b>CoinGecko</b></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="brief">
+    <div class="hero-l">
+      <div class="eyebrow">Daily brief · <span id="run-date">…</span></div>
+      <h1 id="headline">Loading the latest run…</h1>
+      <p class="sub" id="sub"></p>
+      <div class="runbar">
+        <label>Run <select id="run-select"></select></label>
+        <span id="run-meta" class="mono dim"></span>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Pass / reject funnel</h2>
+      <p class="hint">Each stage only sees the pools that survived the one before it. Paid per-pool calls (token info, trades) only run for survivors.</p>
+      <div id="funnel" class="funnel"></div>
+    </div>
+    <div class="card">
+      <h2>Why pools were rejected</h2>
+      <p class="hint"><span class="sw sw-p"></span>primary reason (first failing rule) <span class="sw sw-a"></span>failed this rule at all</p>
+      <div id="reasons" class="reasons"></div>
+    </div>
+  </section>
+
+  <section class="card" id="passed-sec">
+    <div class="h2row"><h2>Passed this run</h2><span class="hint">every number links to the page it came from</span></div>
+    <div id="passed" class="passed"></div>
+  </section>
+
+  <section class="card" id="recheck">
+    <div class="h2row"><h2>Watchlist re-check</h2><span class="hint" id="rc-hint"></span></div>
+    <div id="rc"></div>
+  </section>
+
+  <section class="card" id="decisions">
+    <div class="h2row"><h2>Every decision, with its reasons</h2>
+      <div class="filters">
+        <button data-f="all" class="on">All</button><button data-f="pass">Passed</button><button data-f="reject">Rejected</button>
+        <input id="q" placeholder="Filter by name, DEX, reason or address">
+      </div>
+    </div>
+    <table class="dtable">
+      <thead><tr><th>Pool</th><th>DEX</th><th class="r">Age</th><th class="r">Liquidity</th><th class="r">Buyers 24h</th><th>Mint / freeze</th><th>Verdict and reason</th></tr></thead>
+      <tbody id="dbody"></tbody>
+    </table>
+  </section>
+
+  <section class="grid2">
+    <div class="card" id="rules">
+      <h2>The rules the agent applied</h2>
+      <p class="hint">From <code>rules.yaml</code> (hash <code id="rules-hash"></code>). Edit, re-run <code>scout run</code>, and the brief follows.</p>
+      <div id="rules-list"></div>
+    </div>
+    <div class="card" id="check">
+      <h2>Check a pool or token</h2>
+      <p class="hint">Runs the <b>same rule engine</b> in your browser. Addresses from the latest run answer instantly from its stored evidence; anything else is fetched live.</p>
+      <form id="check-form" class="checkf">
+        <input id="addr" placeholder="Solana pool or token mint address" autocomplete="off" spellcheck="false">
+        <button>Check</button>
+      </form>
+      <div class="srcrow">
+        <label>Live source
+          <select id="src">
+            <option value="gt">GeckoTerminal public API (no key)</option>
+            <option value="demo">CoinGecko API · Demo key</option>
+            <option value="pro">CoinGecko API · Pro / Analyst key</option>
+          </select>
+        </label>
+        <input id="key" type="password" placeholder="your API key (kept in this tab only)" hidden>
+      </div>
+      <div id="try" class="try"></div>
+      <div id="check-out"></div>
+    </div>
+  </section>
+
+  <section class="card method">
+    <h2>How it stays grounded</h2>
+    <div class="cols3">
+      <div><b>1 · Intake</b><p>Coingecko <code>/onchain/pools/megafilter</code>, Solana only, pools created 1–6 h ago, two sorts (trending + deepest liquidity).</p></div>
+      <div><b>2 · On-chain truth</b><p>One batched Solana RPC <code>getMultipleAccounts</code> reads every mint: mint authority, freeze authority, Token-2022 extensions, at a recorded slot.</p></div>
+      <div><b>3 · Decide &amp; log</b><p>Deterministic rules, no LLM. Each rule writes a line with the observed value, the threshold and the source page. Missing data is never treated as safe.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div>Data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> (onchain DEX data via the CoinGecko API and <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a>) and Solana mainnet RPC. Explorer links: Solana Explorer, Solscan.</div>
+  <div class="dim">Informational screening, not financial advice. The agent never trades or signs transactions. Built for the Superteam Earn “Long Tail: AI Agents with CoinGecko Data” track, December 2026.</div>
+</footer>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>

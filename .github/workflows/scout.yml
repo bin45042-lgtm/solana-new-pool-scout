@@ -1,0 +1,73 @@
+name: Scheduled scout run
+# Runs the agent once a day and commits the new brief + dashboard data.
+# Guarded: it does nothing until you add the COINGECKO_API_KEY repository secret
+# (Settings -> Secrets and variables -> Actions) AND set the repository variable
+# SCOUT_SCHEDULE_ENABLED=true. Manual runs (workflow_dispatch) only need the secret.
+on:
+  schedule:
+    - cron: '7 14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: scout
+  cancel-in-progress: false
+jobs:
+  scout:
+    if: github.event_name == 'workflow_dispatch' || vars.SCOUT_SCHEDULE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      ran: ${{ steps.guard.outputs.ran }}
+    steps:
+      - id: guard
+        env:
+          KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "COINGECKO_API_KEY secret is not set - skipping the agent run."
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.guard.outputs.ran == 'true'
+        uses: actions/checkout@v4
+      - if: steps.guard.outputs.ran == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - if: steps.guard.outputs.ran == 'true'
+        run: npm ci
+      - if: steps.guard.outputs.ran == 'true'
+        name: scout run
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_PLAN: ${{ vars.COINGECKO_PLAN || 'pro' }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com' }}
+        run: node bin/scout.mjs run
+      - if: steps.guard.outputs.ran == 'true'
+        name: Commit brief
+        run: |
+          git config user.name "scout-bot"
+          git config user.email "scout-bot@users.noreply.github.com"
+          git add data site/data site/js/engine.mjs
+          git diff --cached --quiet || git commit -m "brief: scout run $(date -u +%FT%TZ)"
+          git push
+  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so redeploy Pages here.
+  deploy:
+    needs: scout
+    if: needs.scout.outputs.ran == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4

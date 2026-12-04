@@ -1,0 +1,104 @@
+{
+ "intake": {
+  "network": "solana",
+  "pool_age_hours_min": 1,
+  "pool_age_hours_max": 6,
+  "sorts": [
+   "h6_trending",
+   "reserve_in_usd_desc"
+  ],
+  "pages_per_sort": 2
+ },
+ "rules": [
+  {
+   "id": "mint_authority_revoked",
+   "stage": "solana",
+   "label": "Mint authority still live",
+   "on_missing": "reject"
+  },
+  {
+   "id": "freeze_authority_revoked",
+   "stage": "solana",
+   "label": "Freeze authority live",
+   "on_missing": "reject"
+  },
+  {
+   "id": "no_risky_token2022_extensions",
+   "stage": "solana",
+   "label": "Risky Token-2022 extension",
+   "risky": [
+    "permanentDelegate",
+    "transferHook",
+    "transferFeeConfig",
+    "defaultAccountState",
+    "nonTransferable",
+    "pausableConfig"
+   ],
+   "on_missing": "reject"
+  },
+  {
+   "id": "min_liquidity",
+   "stage": "market",
+   "label": "Liquidity too thin",
+   "min_reserve_usd": 20000,
+   "on_missing": "reject"
+  },
+  {
+   "id": "min_unique_buyers",
+   "stage": "market",
+   "label": "Too few unique buyers",
+   "min_buyers_h24": 100,
+   "on_missing": "reject"
+  },
+  {
+   "id": "max_price_spike",
+   "stage": "market",
+   "label": "Extreme early price spike",
+   "max_price_change_pct": 1000,
+   "on_missing": "flag"
+  },
+  {
+   "id": "max_volume_to_liquidity",
+   "stage": "market",
+   "label": "Volume far exceeds liquidity (churn / wash pattern)",
+   "max_ratio": 50,
+   "on_missing": "flag"
+  },
+  {
+   "id": "not_honeypot",
+   "stage": "token",
+   "label": "Flagged as honeypot",
+   "on_missing": "skip"
+  },
+  {
+   "id": "max_dev_holding",
+   "stage": "token",
+   "label": "Developer wallet holds too much",
+   "max_pct": 20,
+   "on_missing": "flag"
+  },
+  {
+   "id": "max_top10_holders",
+   "stage": "token",
+   "label": "Top-10 holders concentration",
+   "max_pct": 50,
+   "min_holder_count": 50,
+   "on_missing": "flag"
+  },
+  {
+   "id": "max_single_wallet_buys",
+   "stage": "flow",
+   "label": "One wallet dominates buying",
+   "max_top_wallet_share_pct": 20,
+   "min_trades": 30,
+   "on_missing": "flag"
+  }
+ ],
+ "recheck": {
+  "min_liquidity_retained_pct": 50,
+  "max_drawdown_pct": 70,
+  "require_authorities_revoked": true,
+  "min_trades_h1": 1
+ },
+ "hash": "7a1d264b8fd7"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "solana-new-pool-scout",
+  "version": "1.0.0",
+  "description": "Autonomous agent that screens brand-new Solana DEX pools against editable rules using CoinGecko onchain data and Solana RPC, and writes a grounded daily brief.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "scout": "bin/scout.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scout": "node bin/scout.mjs",
+    "run": "node bin/scout.mjs run",
+    "recheck": "node bin/scout.mjs recheck",
+    "build-site": "node bin/scout.mjs build-site",
+    "serve": "npx --yes http-server site -p 8080 -c-1"
+  },
+  "dependencies": { "yaml": "2.9.1" }
+}

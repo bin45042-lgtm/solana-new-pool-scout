@@ -1,0 +1,104 @@
+# Solana New-Pool Scout - screening rules
+#
+# Edit any threshold and re-run `scout run`. The agent applies these rules in
+# order, logs a pass/fail line for every rule it evaluates, and rejects a pool
+# on the first failing rule (the "primary reason"); every other failing rule is
+# still listed. Missing data is never silently treated as safe: each rule says
+# what to do when its data is unavailable (`on_missing`):
+#   reject -> treat as a failure (can't verify, so don't pass it)
+#   flag   -> pass the rule but attach a visible warning to the decision
+#   skip   -> ignore the rule for that pool
+#
+# Stages run in this order. The two cheap stages (one batched Solana RPC read,
+# and the pool record that came with intake) run on every candidate; paid per-pool
+# Coingecko calls (token info, trades) only run for pools that are still alive.
+
+intake:
+  network: solana
+  pool_age_hours_min: 1          # skip pools younger than this (not enough history)
+  pool_age_hours_max: 6          # "brand-new" = created within the last 6 hours
+  # Two lenses on the same window, merged and de-duplicated:
+  #   h6_trending          -> what traders are being shown right now
+  #   reserve_in_usd_desc  -> where the most liquidity went
+  sorts: [h6_trending, reserve_in_usd_desc]
+  pages_per_sort: 2              # 20 pools per page -> up to 80 candidates per run
+
+rules:
+  # --- stage: solana (mint account read from Solana mainnet RPC) ----------
+  - id: mint_authority_revoked
+    stage: solana
+    label: Mint authority still live
+    on_missing: reject
+
+  - id: freeze_authority_revoked
+    stage: solana
+    label: Freeze authority live
+    on_missing: reject
+
+  - id: no_risky_token2022_extensions
+    stage: solana
+    label: Risky Token-2022 extension
+    # permanentDelegate can move anyone's tokens, transferHook runs custom code on
+    # every transfer, a non-zero transferFee taxes holders, defaultAccountState
+    # =frozen / nonTransferable / pausable block selling.
+    risky: [permanentDelegate, transferHook, transferFeeConfig, defaultAccountState, nonTransferable, pausableConfig]
+    on_missing: reject
+
+  # --- stage: market (from the Coingecko megafilter pool record) ----------
+  - id: min_liquidity
+    stage: market
+    label: Liquidity too thin
+    min_reserve_usd: 20000
+    on_missing: reject
+
+  - id: min_unique_buyers
+    stage: market
+    label: Too few unique buyers
+    min_buyers_h24: 100          # distinct buying wallets since launch (<= 24h)
+    on_missing: reject
+
+  - id: max_price_spike
+    stage: market
+    label: Extreme early price spike
+    max_price_change_pct: 1000   # largest of the h1 / h6 / h24 price change
+    on_missing: flag
+
+  - id: max_volume_to_liquidity
+    stage: market
+    label: Volume far exceeds liquidity (churn / wash pattern)
+    max_ratio: 50                # 24h volume / pool reserve
+    on_missing: flag
+
+  # --- stage: token (Coingecko token info, survivors only) ----------------
+  - id: not_honeypot
+    stage: token
+    label: Flagged as honeypot
+    on_missing: skip
+
+  - id: max_dev_holding
+    stage: token
+    label: Developer wallet holds too much
+    max_pct: 20
+    on_missing: flag
+
+  - id: max_top10_holders
+    stage: token
+    label: Top-10 holders concentration
+    max_pct: 50
+    min_holder_count: 50         # holder stats below this count are treated as missing
+    on_missing: flag
+
+  # --- stage: flow (Coingecko pool trades, survivors only) ----------------
+  - id: max_single_wallet_buys
+    stage: flow
+    label: One wallet dominates buying
+    max_top_wallet_share_pct: 20 # share of buy volume from the single largest buyer
+    min_trades: 30               # fewer trades in the sample -> treated as missing
+    on_missing: flag
+
+# Watchlist re-check: revisits pools that passed in an earlier run.
+recheck:
+  min_liquidity_retained_pct: 50   # reserve now vs. reserve at pass time
+  max_drawdown_pct: 70             # price drop since pass time
+  require_authorities_revoked: true
+  min_trades_h1: 1                 # at least one trade in the last hour
