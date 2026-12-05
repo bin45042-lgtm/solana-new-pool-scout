@@ -2,7 +2,7 @@
 
 Track: **Long Tail: AI Agents with CoinGecko Data**. Submissions close 2026-12-15 23:59 UTC.
 
-Text for each form field is below, ready to paste. Links are placeholders until the repo is pushed and Pages is enabled.
+Text for each form field is below, ready to paste.
 
 ---
 
