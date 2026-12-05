@@ -2,7 +2,7 @@
 
 **An autonomous agent that screens brand-new Solana DEX pools against a rule file you can edit, drops the obvious risks with a stated reason for every decision, and writes a short daily brief in which every figure links to its source.**
 
-Live dashboard: https://bin45042-lgtm.github.io/solana-new-pool-scout/ · Demo video: `docs/demo.mp4`
+Live dashboard: https://bin45042-lgtm.github.io/solana-new-pool-scout/ · Demo video: https://youtu.be/mmxTioeFzt4
 
 Hundreds of Solana pools open every hour. Most new ones are untradeable within minutes: the mint can still be inflated, holder accounts can be frozen, liquidity is a few dollars, one wallet is doing all the buying, or "volume" is a bot churning the same few thousand dollars. Checking each by hand means five browser tabs per pool. The scout does that screening on its own, the same way every time, and shows its work.
 
