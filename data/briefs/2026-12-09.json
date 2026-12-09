@@ -1,0 +1,1613 @@
+{
+ "date": "2026-12-09",
+ "run_id": "2026-12-09T0039Z",
+ "generated_at": "2026-12-09T00:39:27.008Z",
+ "headline": "Screened 70 new Solana pools; 6 passed, 64 rejected (most common reason: too few unique buyers, 24).",
+ "summary": {
+  "screened": 70,
+  "passed": 6,
+  "rejected": 64,
+  "flagged_passes": 2
+ },
+ "funnel": [
+  {
+   "stage": "intake",
+   "label": "New pools screened",
+   "count": 70
+  },
+  {
+   "stage": "solana",
+   "label": "Pass on-chain mint checks",
+   "count": 69
+  },
+  {
+   "stage": "market",
+   "label": "Pass market checks",
+   "count": 14
+  },
+  {
+   "stage": "token",
+   "label": "Pass token checks",
+   "count": 9
+  },
+  {
+   "stage": "flow",
+   "label": "Pass buyer-flow checks",
+   "count": 6
+  }
+ ],
+ "reject_reasons": [
+  {
+   "rule": "min_unique_buyers",
+   "label": "Too few unique buyers",
+   "primary": 24,
+   "any": 24
+  },
+  {
+   "rule": "min_liquidity",
+   "label": "Liquidity too thin",
+   "primary": 21,
+   "any": 22
+  },
+  {
+   "rule": "max_price_spike",
+   "label": "Extreme early price spike",
+   "primary": 6,
+   "any": 10
+  },
+  {
+   "rule": "max_volume_to_liquidity",
+   "label": "Volume far exceeds liquidity (churn / wash pattern)",
+   "primary": 4,
+   "any": 19
+  },
+  {
+   "rule": "max_dev_holding",
+   "label": "Developer wallet holds too much",
+   "primary": 4,
+   "any": 4
+  },
+  {
+   "rule": "max_single_wallet_buys",
+   "label": "One wallet dominates buying",
+   "primary": 3,
+   "any": 3
+  },
+  {
+   "rule": "max_top10_holders",
+   "label": "Top-10 holders concentration",
+   "primary": 1,
+   "any": 2
+  },
+  {
+   "rule": "mint_authority_revoked",
+   "label": "Mint authority still live",
+   "primary": 1,
+   "any": 1
+  }
+ ],
+ "passed": [
+  {
+   "pool": "SwXRqtT7AwkwfVJSrHKcXXbeHY8GX9J89Ciqyb2aSp8",
+   "name": "BITCAT / SOL",
+   "dex": "pumpswap",
+   "token": "EiM3h4mnZR9xuWysArnUSJoR577gWNxDfY2QLFTYpump",
+   "symbol": "BITCAT",
+   "age_h": 2.13,
+   "reserve_usd": 34481.8203,
+   "volume_h24_usd": 770031.424400516,
+   "buyers_h24": 4389,
+   "price_change_h24": -1.15,
+   "top_buyer_share_pct": 19.5,
+   "mint_authority": null,
+   "freeze_authority": null,
+   "slot": 479197092,
+   "flags": [],
+   "links": {
+    "pool": "https://www.geckoterminal.com/solana/pools/SwXRqtT7AwkwfVJSrHKcXXbeHY8GX9J89Ciqyb2aSp8",
+    "mint": "https://explorer.solana.com/address/EiM3h4mnZR9xuWysArnUSJoR577gWNxDfY2QLFTYpump",
+    "holders": "https://solscan.io/token/EiM3h4mnZR9xuWysArnUSJoR577gWNxDfY2QLFTYpump#holders"
+   }
+  },
+  {
+   "pool": "Sn6sjdJ99vhU8aQH3yNJKpE6PFqeCoxwdeZSanhi5WV",
+   "name": "RWA / SOL",
+   "dex": "pumpswap",
+   "token": "HgvzPNvSUq6QPdSxcjavAwi6CHGVdH8kANqZtbWZpump",
+   "symbol": "RWA",
+   "age_h": 2.92,
+   "reserve_usd": 20524.9002,
+   "volume_h24_usd": 503635.428912672,
+   "buyers_h24": 6177,
+   "price_change_h24": 235.17,
+   "top_buyer_share_pct": 5.7,
+   "mint_authority": null,
+   "freeze_authority": null,
+   "slot": 479197092,
+   "flags": [],
+   "links": {
+    "pool": "https://www.geckoterminal.com/solana/pools/Sn6sjdJ99vhU8aQH3yNJKpE6PFqeCoxwdeZSanhi5WV",
+    "mint": "https://explorer.solana.com/address/HgvzPNvSUq6QPdSxcjavAwi6CHGVdH8kANqZtbWZpump",
+    "holders": "https://solscan.io/token/HgvzPNvSUq6QPdSxcjavAwi6CHGVdH8kANqZtbWZpump#holders"
+   }
+  },
+  {
+   "pool": "4AGiUvD6Wn2kbZNwFJvAaZHj4k5G1jstSfycrU1PocJX",
+   "name": "bullieve / SOL",
+   "dex": "pumpswap",
+   "token": "v6VrXG7w7ANDYfEBtQ2Y8Yegbmss4WCStGDinQepump",
+   "symbol": "bullieve",
+   "age_h": 1.63,
+   "reserve_usd": 36608.03,
+   "volume_h24_usd": 330321.96368365,
+   "buyers_h24": 5520,
+   "price_change_h24": 152.81,
+   "top_buyer_share_pct": 9.4,
+   "mint_authority": null,
+   "freeze_authority": null,
+   "slot": 479197092,
+   "flags": [],
+   "links": {
+    "pool": "https://www.geckoterminal.com/solana/pools/4AGiUvD6Wn2kbZNwFJvAaZHj4k5G1jstSfycrU1PocJX",
+    "mint": "https://explorer.solana.com/address/v6VrXG7w7ANDYfEBtQ2Y8Yegbmss4WCStGDinQepump",
+    "holders": "https://solscan.io/token/v6VrXG7w7ANDYfEBtQ2Y8Yegbmss4WCStGDinQepump#holders"
+   }
+  },
+  {
+   "pool": "ChnkwCm9vQZwNJgaYV4eQM95rn3PFFEa26CCHq8i9o2T",
+   "name": "UEI / SOL",
+   "dex": "pumpswap",
+   "token": "9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump",
+   "symbol": "UEI",
+   "age_h": 2.78,
+   "reserve_usd": 60781.977,
+   "volume_h24_usd": 420134.237169233,
+   "buyers_h24": 5626,
+   "price_change_h24": 660.54,
+   "top_buyer_share_pct": 7.6,
+   "mint_authority": null,
+   "freeze_authority": null,
+   "slot": 479197092,
+   "flags": [],
+   "links": {
+    "pool": "https://www.geckoterminal.com/solana/pools/ChnkwCm9vQZwNJgaYV4eQM95rn3PFFEa26CCHq8i9o2T",
+    "mint": "https://explorer.solana.com/address/9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump",
+    "holders": "https://solscan.io/token/9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump#holders"
+   }
+  },
+  {
+   "pool": "Hd52ckzdkgdUSgEBtQJeaYbkrHufXe8bh4DycSmsoCeT",
+   "name": "SI / SOL",
+   "dex": "pumpswap",
+   "token": "EYRfHX7cRrvkhoPNefTqshtLgR443z9uAwQpnqJwGk9",
+   "symbol": "SI",
+   "age_h": 1.38,
+   "reserve_usd": 50739.1553,
+   "volume_h24_usd": 149197.981263261,
+   "buyers_h24": 1120,
+   "price_change_h24": 147.09,
+   "top_buyer_share_pct": 2.7,
+   "mint_authority": null,
+   "freeze_authority": null,
+   "slot": 479197092,
+   "flags": [
+    {
+     "rule": "max_top10_holders",
+     "label": "Top-10 holders concentration",
+     "text": "Holder stats cover only 18 holders (< 50)"
+    }
+   ],
+   "links": {
+    "pool": "https://www.geckoterminal.com/solana/pools/Hd52ckzdkgdUSgEBtQJeaYbkrHufXe8bh4DycSmsoCeT",
+    "mint": "https://explorer.solana.com/address/EYRfHX7cRrvkhoPNefTqshtLgR443z9uAwQpnqJwGk9",
+    "holders": "https://solscan.io/token/EYRfHX7cRrvkhoPNefTqshtLgR443z9uAwQpnqJwGk9#holders"
+   }
+  },
+  {
+   "pool": "G1hf6u73f7r54PBTTvzNdZEfztQmqQouVNbuDFbs9LdF",
+   "name": "QRL / SOL",
+   "dex": "pumpswap",
+   "token": "7SFkFk5ozRFRJBmVMNQyxYqjp5VFYZNtet2AMKwjNBHG",
+   "symbol": "QRL",
+   "age_h": 4.99,
+   "reserve_usd": 95432.2722,
+   "volume_h24_usd": 457773.553346117,
+   "buyers_h24": 1963,
+   "price_change_h24": -99.78,
+   "top_buyer_share_pct": 3.1,
+   "mint_authority": null,
+   "freeze_authority": null,
+   "slot": 479197092,
+   "flags": [
+    {
+     "rule": "max_top10_holders",
+     "label": "Top-10 holders concentration",
+     "text": "Holder stats cover only 17 holders (< 50)"
+    }
+   ],
+   "links": {
+    "pool": "https://www.geckoterminal.com/solana/pools/G1hf6u73f7r54PBTTvzNdZEfztQmqQouVNbuDFbs9LdF",
+    "mint": "https://explorer.solana.com/address/7SFkFk5ozRFRJBmVMNQyxYqjp5VFYZNtet2AMKwjNBHG",
+    "holders": "https://solscan.io/token/7SFkFk5ozRFRJBmVMNQyxYqjp5VFYZNtet2AMKwjNBHG#holders"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
+   "name": "RUMORS / SOL",
+   "token": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+   "primary_reason": {
+    "rule": "max_volume_to_liquidity",
+    "label": "Volume far exceeds liquidity (churn / wash pattern)",
+    "text": "24h volume $2.12M is 57.3x liquidity > 50x cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $2.12M is 57.3x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "ArsSEdX1AWsu2cR51F4RHTcg45MPowLEuoqHmFHpDtwW",
+   "name": "STRN / SOL",
+   "token": "6punkA8oEvEFGb3BEbnXnJuUgizPRaymDBmBEWCazK7H",
+   "primary_reason": {
+    "rule": "max_volume_to_liquidity",
+    "label": "Volume far exceeds liquidity (churn / wash pattern)",
+    "text": "24h volume $21.25M is 121.6x liquidity > 50x cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $21.25M is 121.6x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "Bp7BdMt9en4Tp1CLA4tjGcKmZE7dfebm9Jd1nKdfVivi",
+   "name": "401K9 / SOL",
+   "token": "4yEyTEr63Xmfgpe6NergWTZvXyzxLhDmKHwukheewxKA",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $14.8k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $14.8k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "3brXPWppqeXs3LpFmx5YAvZ7qVtocYrHCNythv7XQUBv",
+   "name": "FRONTIER / INU",
+   "token": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+   "primary_reason": {
+    "rule": "mint_authority_revoked",
+    "label": "Mint authority still live",
+    "text": "Mint authority is live (Gvu8…fZSk): supply can still be inflated"
+   },
+   "all_reasons": [
+    {
+     "rule": "mint_authority_revoked",
+     "label": "Mint authority still live",
+     "text": "Mint authority is live (Gvu8…fZSk): supply can still be inflated"
+    },
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $8.0k < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $779.1k is 96.9x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad",
+   "name": "ALM / SOL",
+   "token": "BqAxNGA9h6Aib8ByZTg4tre3v98iH3vijMceF568pump",
+   "primary_reason": {
+    "rule": "max_single_wallet_buys",
+    "label": "One wallet dominates buying",
+    "text": "Largest buyer E2sR…VtBL = 81.5% of $387.66 buy volume across 300 trades / 117 buyers > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_single_wallet_buys",
+     "label": "One wallet dominates buying",
+     "text": "Largest buyer E2sR…VtBL = 81.5% of $387.66 buy volume across 300 trades / 117 buyers > 20% cap"
+    }
+   ]
+  },
+  {
+   "pool": "5msqz2PE2hZHCDTkYwgZfTmYFRUJCoW1scBuGbfjYChz",
+   "name": "Clownflare / SOL",
+   "token": "8Tb6GxQByqYfq9R4rh2F5hYPVkNtrsDERMmWXBtFpump",
+   "primary_reason": {
+    "rule": "max_volume_to_liquidity",
+    "label": "Volume far exceeds liquidity (churn / wash pattern)",
+    "text": "24h volume $2.06M is 55.6x liquidity > 50x cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $2.06M is 55.6x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "572ezPuwgaWnAqLcZpQy7KkbfTp5xwBUD9iZsWMHRoSr",
+   "name": "AU79 / SOL",
+   "token": "8yxERHm47gLwFS4CRwejh1BVASe2VHifP9hyxgq2pump",
+   "primary_reason": {
+    "rule": "max_price_spike",
+    "label": "Extreme early price spike",
+    "text": "Peak window price change +12,324.2% > 1,000% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +12,324.2% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "Cd6V71iJnG98cNjjt2MG51u1r6Js823S8786X26B8tRU",
+   "name": "SMOOTH / SOL",
+   "token": "GRApsJGp5GX9YNihrWLrW29QH1KLKdLd58uGqrriBAGS",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $7.7k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $7.7k < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $756.6k is 98.8x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "3aakov8AmyBtejiKxTt8f1LeuDi3aHr1dDr5eZG1Jn9p",
+   "name": "Optimus / SOL",
+   "token": "4QgkMvockJNQnkUJ4o3AtURKjcLzEJMURJqLuc9aTKFk",
+   "primary_reason": {
+    "rule": "max_dev_holding",
+    "label": "Developer wallet holds too much",
+    "text": "Developer wallet holds 95.6% > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_dev_holding",
+     "label": "Developer wallet holds too much",
+     "text": "Developer wallet holds 95.6% > 20% cap"
+    }
+   ]
+  },
+  {
+   "pool": "EAXJ4yG9ERfKh1zfjRuPPXkArCtjT3a8fNgRupEMFzFo",
+   "name": "lean / SOL",
+   "token": "9ZC1Bhq6agae9PDqgT2eG8ZCqrtLMFsK6pVKXf9Npump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $2.2k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $2.2k < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $274.8k is 124.8x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "AYFDwMj93rXJWTX8yEvCbfsMcqksECRVNf7wtJvohQRA",
+   "name": "STOIC / SOL",
+   "token": "FP339kSvsb8DfdYsKdBVAQz3Dn79dnWFkypK4gF6MBd1",
+   "primary_reason": {
+    "rule": "max_price_spike",
+    "label": "Extreme early price spike",
+    "text": "Peak window price change +10,007,115.4% > 1,000% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +10,007,115.4% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "HjHDCTfKaprF6HrQqxM4wRbcu7uR2CpXnQbfYLoSSKVQ",
+   "name": "Poppy / SOL",
+   "token": "CSf3nLxxPpue1UXamY2YukPPCgfhuMTGriFRR2jBGBXp",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.00 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.00 < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $16.27M is 17416173243052.5x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "FwXiPHgVLZBg4Xe3Dr3RiCjxEoENuXcQWWR4qpiUvVv1",
+   "name": "INU / SOL",
+   "token": "GUMgs4CpbMJ6PWNCweQQGVf16isGyUcd2nK7XY2iwTZF",
+   "primary_reason": {
+    "rule": "max_price_spike",
+    "label": "Extreme early price spike",
+    "text": "Peak window price change +1,109,070.8% > 1,000% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +1,109,070.8% > 1,000% cap"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $2.07M is 81.4x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "6MEWV2akjDhRUD5kW6DcSLLo8CciZz5pYYmMnJgfCUuF",
+   "name": "BXBL / SOL",
+   "token": "2aauKQD4LTUjpLCCcbB7yWt3gR7RTLHATwYJncUPfitL",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.00 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.00 < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $10.63M is 15532321712401.8x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "4myCL5BDGeseS3Gmm73BRaMAh1GSAbYWE5NFZsspFHMb",
+   "name": "AU79 / SOL",
+   "token": "7Atm2nSMSxSrqYoNJeexwVM5ZP3pWKrs5Sd6TsaDqnMF",
+   "primary_reason": {
+    "rule": "max_volume_to_liquidity",
+    "label": "Volume far exceeds liquidity (churn / wash pattern)",
+    "text": "24h volume $11.09M is 73.7x liquidity > 50x cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $11.09M is 73.7x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "64uNZSJ9597KsSF8JmPnMFmUVujXEGtS45P2at7CTS1m",
+   "name": "RUMORS / SOL",
+   "token": "424FSnmz8Yz12AqK9FAGx2FUF3eeDy2tXDPcr7zUgRQZ",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.01 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.01 < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $1.45M is 241830971.1x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "88acV1Gsyo8NydsqZycBLua6VtWaQ9Au5KFvK8Q62TFz",
+   "name": "MINAJ / SOL",
+   "token": "Fs558xNydMPi3ojaQbcnisJvhCUwuGFv7gjuUM55wBXb",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.00 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.00 < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $1.19M is 566202432.3x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "GtXxNJvs3hysZ2La39fN3JDvYy51mSBjLHs1wNMKf8np",
+   "name": "Jeje / SOL",
+   "token": "71cqAGDx5omsqaYaXjVEpZKyN4YJ8pRYCjHRwxPjpump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $9.2k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $9.2k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "4sC86Y5Tzx1Mj35SFiMGQBhyfccwWeGD2JWuENm8Pp7y",
+   "name": "ACR / SOL",
+   "token": "CgG4AYjCMAtuvUxzN43qeuwk9LC3onhQDwcg2iTuzUQ",
+   "primary_reason": {
+    "rule": "max_price_spike",
+    "label": "Extreme early price spike",
+    "text": "Peak window price change +13,858,731.7% > 1,000% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +13,858,731.7% > 1,000% cap"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $7.82M is 65.6x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "2UJHYgisNCVza6niZBHqn6EDU461FJcHH6qYsSbdVKgr",
+   "name": "FLOAT / SOL",
+   "token": "AQPdEkJizHEErQ5qj1BdDNVri6d8qgGV6Co1c92Md14U",
+   "primary_reason": {
+    "rule": "max_price_spike",
+    "label": "Extreme early price spike",
+    "text": "Peak window price change +1,262.2% > 1,000% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +1,262.2% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "5cLvuhZrb2Nim3DNaZkc72AuLjGHaJ69ssJRsf5987Cc",
+   "name": "DB / SOL",
+   "token": "s1CJyMeVvsFpY9WDPih1URWaSpwL8YBXACTWHGTpump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $2.4k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $2.4k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "6F5KsxETYoaFCfcowy8XAJZqJRArihqVBTo5xF8wUq5A",
+   "name": "FTX2.0 / SOL",
+   "token": "7NZymxVUps9WEBHMGPGoDdip6mnh7jGvoEWEWnq4EKRn",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.00 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.00 < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $627.7k is 407670446.6x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "BW9tiGcySyJY9AL7C5hJKPaaqgphjtKe6X5AHJYQTTUJ",
+   "name": "QI / SOL",
+   "token": "CjH7ZrLQoM7ynnXq9LwZXn5YB6QvQd6qzPUQTrsMqbit",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $2.1k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $2.1k < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $157.1k is 73.3x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "EEsGovCy97Zhbz35symHhF1jKFBKwbkPz9tUz2ToHzyf",
+   "name": "SATOSHI / SOL",
+   "token": "FZDdWK37QsXDmU1TKuYuarvzqSaDQTjRHKtgUUUEvgmP",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.01 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.01 < $20.0k minimum"
+    },
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +1,515,994.7% > 1,000% cap"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $254.0k is 42330252.5x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "BpnG4Faq6npp41A2PGcaP2PaPyirDyhoUw6P3JK3t6W2",
+   "name": "MINAJ / SOL",
+   "token": "6meLb8Br12U9aB5TvAtnXNavKdAB6ZDomFNr4qWVcoSU",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $16.3k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $16.3k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "CQXf9srhHL1uRaxpQepboi1jU65MVxjPcHdtCmGPf6Cc",
+   "name": "RUMORS / SOL",
+   "token": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $2.6k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $2.6k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "Gdka3D6k5o3wqGBy5ZbQx7t5Zk168fXYnFknCWB4G2e5",
+   "name": "QRL / SOL",
+   "token": "5WDje8UhLP7Pwwz5t6e7gnp2NovzLrxSEDQaDYxc3jWA",
+   "primary_reason": {
+    "rule": "max_dev_holding",
+    "label": "Developer wallet holds too much",
+    "text": "Developer wallet holds 35.1% > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_dev_holding",
+     "label": "Developer wallet holds too much",
+     "text": "Developer wallet holds 35.1% > 20% cap"
+    }
+   ]
+  },
+  {
+   "pool": "mi2YvasWwm1Ep8wQ2ZVHm7iPf1GY7W7mr71zBt8diDy",
+   "name": "QRT / SOL",
+   "token": "CzAXQFRv4eVK7V4HhcKNgHzMuJ26zGDeeKrTSvPQydvg",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $16.8k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $16.8k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "FTrBh5sa5V723Pf8y9NCWm1kmEL3BNeo941XGPbv9DzY",
+   "name": "PFP / PUMP",
+   "token": "HBKiyp5VaFVsTvWNxfM6Xd9LgodR7RdqMZtBmAhapump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $3.9k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $3.9k < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $396.0k is 101.2x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "5cUwDoXfHDnZY6ek9hemQPqr8qSMZvVmVvprUzmienda",
+   "name": "Blame / SOL",
+   "token": "bLamehFr4YQzAJWDj13F8cppMtAMDT8piSJhHGvcy6W",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $6.3k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $6.3k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "74JAyQ3iHjVNzFVfjN4CsmR2vn1B79JvHXUrVrWVjbJW",
+   "name": "z0 / SOL",
+   "token": "8ZhBqghWvek2dNVX4wr7YC9F3sPkgho8QdYxQs2WPJ4d",
+   "primary_reason": {
+    "rule": "max_price_spike",
+    "label": "Extreme early price spike",
+    "text": "Peak window price change +3,782.6% > 1,000% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +3,782.6% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "7NTGdCsAUnsqQ9CusprttVbL8o4KbZE8CeGjLTRx3Ts8",
+   "name": "Tamtry / SOL",
+   "token": "GorCpt9kujBUKiCUdEBDQiH4SbDHuxxjTMmdNTrPFU7c",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $0.01 < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $0.01 < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $2.09M is 348980357.2x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "Dn4j8Yet1CSupQPjdr18gjGKUWBYwDEyVvFcbcCVComc",
+   "name": "FUD / SOL",
+   "token": "2RsjP3a7Y93dz1UwPVgWc7zs5tX2HEAyj32sjybppump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $1.7k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $1.7k < $20.0k minimum"
+    },
+    {
+     "rule": "max_volume_to_liquidity",
+     "label": "Volume far exceeds liquidity (churn / wash pattern)",
+     "text": "24h volume $96.4k is 58.4x liquidity > 50x cap"
+    }
+   ]
+  },
+  {
+   "pool": "oHTZDnKa35w48DvmY2CJyNJHUujsY165u2ytN1CFAVC",
+   "name": "z0 / SOL",
+   "token": "4FJV4q91bVKACenUUV8rTdm4fh5WRWd1DyRs9M9FzRS7",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $3.4k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $3.4k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "EXu1aA1EpXVA6tFAphSq4x5DbvviZTSSP8GdXeADA5fe",
+   "name": "Apple / SOL",
+   "token": "7AKBp83ZbREVrPQhQxsgqaqY79Ax8BLGT63AB5KZpump",
+   "primary_reason": {
+    "rule": "min_liquidity",
+    "label": "Liquidity too thin",
+    "text": "Liquidity $2.6k < $20.0k minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_liquidity",
+     "label": "Liquidity too thin",
+     "text": "Liquidity $2.6k < $20.0k minimum"
+    }
+   ]
+  },
+  {
+   "pool": "4attA51Kz2DH9dZA9upJ1yWi5h12CdZaNJja1icNb7AY",
+   "name": "MONERO / SOL",
+   "token": "FNzQYP6FJVDyuEyS7MKFYsfRNuaPa7HkShJFjb5oQZ6w",
+   "primary_reason": {
+    "rule": "max_single_wallet_buys",
+    "label": "One wallet dominates buying",
+    "text": "Largest buyer gZjv…H1Xm = 98.4% of $1.55M buy volume across 140 trades / 115 buyers > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_single_wallet_buys",
+     "label": "One wallet dominates buying",
+     "text": "Largest buyer gZjv…H1Xm = 98.4% of $1.55M buy volume across 140 trades / 115 buyers > 20% cap"
+    }
+   ]
+  },
+  {
+   "pool": "72M2oFKRDEFFNkkRWL24uUtVbECgKeLdaFaaF3VQYKer",
+   "name": "MONERO / USDC",
+   "token": "H9SRWUjAP9ig638yCWmYXD93HicWsJMzcdrtVvWuz7Zw",
+   "primary_reason": {
+    "rule": "max_top10_holders",
+    "label": "Top-10 holders concentration",
+    "text": "Top-10 holders own 100% of 280 holders > 50% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_top10_holders",
+     "label": "Top-10 holders concentration",
+     "text": "Top-10 holders own 100% of 280 holders > 50% cap"
+    }
+   ]
+  },
+  {
+   "pool": "3M8ifMASd67U5JAeYhYSu7tR7j9WCSXrNhyqA6jkNBN5",
+   "name": "ETCHY / SOL",
+   "token": "8nDi9aYbk1txWgAYLwFUdoBqBMQdyqriK5vNWPah6D7k",
+   "primary_reason": {
+    "rule": "max_single_wallet_buys",
+    "label": "One wallet dominates buying",
+    "text": "Largest buyer gZjv…H1Xm = 100% of $790.4k buy volume across 127 trades / 112 buyers > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_single_wallet_buys",
+     "label": "One wallet dominates buying",
+     "text": "Largest buyer gZjv…H1Xm = 100% of $790.4k buy volume across 127 trades / 112 buyers > 20% cap"
+    }
+   ]
+  },
+  {
+   "pool": "EGRetBvot88zJgGBeirfoeLHAuxge8yHF3rfrK9hfYXe",
+   "name": "KOH / USDT",
+   "token": "2vtmJj1yLzNZL2H35mRiAjAsxGYMa9RbFwM1rUh7tHt1",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "2 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "2 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "26jUDJW5AxFFpNpzHW81PzMtoygoFEM2yiSHde42JVxF",
+   "name": "GEP / SOL",
+   "token": "8hrsYboVZSW68BtEMDyz5aFf1C86KHf3U8qZjXhw2WpT",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "7 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "7 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "Gkjs9rbzH5ZvSChrPG5FGnhebbvHkaQTw5ZSZ4E5srr5",
+   "name": "UOX / SOL",
+   "token": "AD1qkRdaPyCBEZAUJU7saqTmRDDSRCK8fzS95GbEoenm",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "5 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "5 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "FbRbWcjhRcksCFwvDgrST6kwKY5GswEw9dgHr83StW5S",
+   "name": "SQUIRM / SOL",
+   "token": "JCmSgdHQLT5MWnr3fSkw4c8EKsqyyWeTNU4z8ZNHJBqZ",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "4 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "4 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "Gv3McAxs4QdeTZiuE7VodRL35i8zoftCSND3vsun6kG8",
+   "name": "NIGGA / SOL",
+   "token": "2ZWXuGu6Jc16NTnd3JZ2fciEm1EiEaVJ2Paw5XzjDbj9",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "2 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "2 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "8LRRZjca6D91B2zovK24AHcSzoJSF6Ny5eReBeMeBZJF",
+   "name": "AU79 / SOL",
+   "token": "H48h6c9er45UCrRhTwwjFCgXjTTVVYnZCXqQf5TYpump",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "25 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "25 unique buyers < 100 minimum"
+    },
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +9,255.3% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "9fF8nd3fRLSg6jsxzBnD8CDdhtqaxYJKPnWpKPnLX8oN",
+   "name": "NVDGE / SOL",
+   "token": "A128KHHjzx5ozxnKeBbbswr3nAYNphw3Y9idxutmQqDB",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "21 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "21 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "AtJwvvd1e9GGdWM1yi19D9tBk3HRRpS7f3FDUjWTbiwo",
+   "name": "MONERO / SOL",
+   "token": "8V9WwJ7K8yWdzQLfqyEu9Nk9SmjKBAuYCUBw1NrG5duK",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "HzNEfVuSnGN1va2D8jVehyk1LPHzXeaivPCoCEUUTEJd",
+   "name": "Thicken / SOL",
+   "token": "ACmW6kVKXSwo8GoUTLTZN1w8ef6mWXzoYXquYfC2SuWd",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "HXZ5AQrZxZnEKPfZLoDFGubVsyEyfyWEGURpiSxfR7SA",
+   "name": "POUND / SOL",
+   "token": "4mFef4RGugBZ3YhkZdn1HjMoBdTYoHm8EAcpS4D1p7nA",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "h5LJsaYaPtR2WCc6oQSauLK5kpes35XZNFYDQCRxvPJ",
+   "name": "INU / SOL",
+   "token": "5aJ4davJkwyMWRdJM6jgbCwzTAkJCcWvH2wjJVvpQWPA",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "34BN4syr5A3Hv6yVdXGHhwBsMUiV9c39EufiPbN6Ao4n",
+   "name": "ETCHY / SOL",
+   "token": "986Ua72fxphZLgj1fvXn1uXFeETYPotkAxh33V689aJr",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "BJTuZYEafuZTcwiHQMhgMCAm4c8T83A75bJjZiXVGKyB",
+   "name": "WOLF / SOL",
+   "token": "9ZuwNKdYnbfVoawxKm6nMyU55CWaa1J96WnaetY426BM",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "9KTXSU7BFu2UikqZYyjG4oDhEretTucP83Cowv8bV4up",
+   "name": "MONERO / SOL",
+   "token": "9T5d3yC2WoLynfeEn6RprvTM7wNayBBSFdNFs7vJZvLc",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "6eWFRnSWCqmmkHDjv2UPsNEi2PHCssV2TpHTQggMei79",
+   "name": "Poppy / SOL",
+   "token": "5Kgd5U5dPwgemwsM932oJrNa6Qz9sdhywHrT6TRmNGsG",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "9ymHBvp6gVyeh5acMzkbVfESmUNcsdn55mJ8z8g4fEVW",
+   "name": "Aegis / SOL",
+   "token": "Ceq5Fz2xFWr3d86fQTqNuWD8Hvt2eBTVCGXxzkhLAMya",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "Ag2GWQdDaSQBJQn1FsLCF6hHPXKw6nKShsbaZd94PXJX",
+   "name": "UEI / SOL",
+   "token": "Hp6yZ9hryHfyU23TxPzjUWv6bDgom94dW6sDh9kF7sWU",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "CG9quyyEc6cCTqkWDUvCRrijCXWPnWa4zMZ9DoGLsEPo",
+   "name": "IRONLATCH / SOL",
+   "token": "EWDM7vu4ojJDT64zm1gjY4joVyDvzKdZ8YXc1DygHiVR",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "20 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "20 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "ChZLTdy7Kjj2PVBhjJ7hQdemGfR9xAq8Edah49YPYfb1",
+   "name": "BARAJ / SOL",
+   "token": "6McrkmyEEXtMtPASSB8tWFTM7WTtGwpdxhvgQLZCbiyH",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "8 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "8 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "HnCSsEXKSGSMmRTLLqB1h54BdbKQyGtfrhxUFHisU5ZK",
+   "name": "STRN / SOL",
+   "token": "4g5dtZoQQCLQUJcoEoB3hGVDF2r7K3XXFx1PpTQWyrsU",
+   "primary_reason": {
+    "rule": "max_dev_holding",
+    "label": "Developer wallet holds too much",
+    "text": "Developer wallet holds 99.8% > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_dev_holding",
+     "label": "Developer wallet holds too much",
+     "text": "Developer wallet holds 99.8% > 20% cap"
+    }
+   ]
+  },
+  {
+   "pool": "5MnzucVYTQdYKA5ypV93L4VESqJw3VvJmeygdRrYEXZj",
+   "name": "ALM / SOL",
+   "token": "867xc8HzCdB7LHMK1vzYiUcnyy16VAvZkymcPZaHpump",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "17 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "17 unique buyers < 100 minimum"
+    },
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +3,486.6% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "3x7uS34z8RPhYWBrJBqSSYpUEZzRfWysPn69RpYoUQS1",
+   "name": "GRBRT / VERT",
+   "token": "2x6VmMW8puRVQbWKndXqcnXyZ5WAWsKQrEJLqB3MVQ87",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "1 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "1 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "AEPVG7M2VogpSeYHdrKyqczx8yTeNSTi4qjEAaS7L9sF",
+   "name": "AU79 / SOL",
+   "token": "4dwgxeKsqPgDD9fJTtZaVH45HFBC9mcngt8dzqoeGnYi",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "8 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "8 unique buyers < 100 minimum"
+    }
+   ]
+  },
+  {
+   "pool": "Hy6X7bHH5Er3Gg3ABLsDwPmoWW9aAQb3JS8wAm1mM2PE",
+   "name": "UUU / SOL",
+   "token": "3DAPfcvLaJ53TdyiuhTNj5pQC8qvMrGAwY8E7ZQEpump",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "18 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "18 unique buyers < 100 minimum"
+    },
+    {
+     "rule": "max_price_spike",
+     "label": "Extreme early price spike",
+     "text": "Peak window price change +6,720.9% > 1,000% cap"
+    }
+   ]
+  },
+  {
+   "pool": "2vDDaWAxYRuKVwscHrRSNfFQ5X6RvgX4tMJhedSaApPY",
+   "name": "STONK / SOL",
+   "token": "HTo7YYsgGZW1DvmkxiMXYppn5ZmNiwzcsyvsyJPREKQP",
+   "primary_reason": {
+    "rule": "max_dev_holding",
+    "label": "Developer wallet holds too much",
+    "text": "Developer wallet holds 53.5% > 20% cap"
+   },
+   "all_reasons": [
+    {
+     "rule": "max_dev_holding",
+     "label": "Developer wallet holds too much",
+     "text": "Developer wallet holds 53.5% > 20% cap"
+    },
+    {
+     "rule": "max_top10_holders",
+     "label": "Top-10 holders concentration",
+     "text": "Top-10 holders own 61.9% of 1,081 holders > 50% cap"
+    }
+   ]
+  },
+  {
+   "pool": "8tUgyykpzynGtZULUFVyFP6CJgqrfwsxYZpf2oKsHvXa",
+   "name": "USSD / USDT",
+   "token": "7U7Y6tgArTp6kBdUD4tmEsux8ZkgWxSpoeeKGmebggEf",
+   "primary_reason": {
+    "rule": "min_unique_buyers",
+    "label": "Too few unique buyers",
+    "text": "1 unique buyers < 100 minimum"
+   },
+   "all_reasons": [
+    {
+     "rule": "min_unique_buyers",
+     "label": "Too few unique buyers",
+     "text": "1 unique buyers < 100 minimum"
+    }
+   ]
+  }
+ ],
+ "recheck": {
+  "of_run": "2026-12-08T0328Z",
+  "of_run_at": "2026-12-08T03:28:44.532Z",
+  "checked_at": "2026-12-09T00:39:26.712Z",
+  "items": [
+   {
+    "pool": "4MDTqV6NgYFtsudiq6uR3d3anmQQzGscU3u82wTuh4D4",
+    "name": "ZAP / SOL",
+    "token": "DL5ArTF4A4oMgXS2H5BQn8PBJGvUGeVy3gCjxKz5pump",
+    "symbol": "ZAP",
+    "then": {
+     "reserve_usd": 31639.6885,
+     "price_usd": 0.0002259250814,
+     "as_of": "2026-12-08T03:28:44.532Z"
+    },
+    "now": {
+     "reserve_usd": 20802.9952,
+     "price_usd": 0.00009148149225252258,
+     "trades_h1": 219,
+     "as_of": "2026-12-09T00:39:26.712Z"
+    },
+    "mint_now": {
+     "mint_authority": null,
+     "freeze_authority": null,
+     "slot": 479197130
+    },
+    "verdict": "survived",
+    "reasons": [],
+    "lines": [
+     {
+      "k": "liquidity",
+      "then": 31639.6885,
+      "now": 20802.9952,
+      "change_pct": -34.250316023180815
+     },
+     {
+      "k": "price",
+      "then": 0.0002259250814,
+      "now": 0.00009148149225252258,
+      "change_pct": -59.50804059220201
+     }
+    ]
+   },
+   {
+    "pool": "64qZWHbLrG1LxfJmVox6SsgnHF5qsVTWFT4NsRYm9d8x",
+    "name": "XStrategy / SPCX",
+    "token": "HCnXrw1xFwjMiBRb29ymF7wgbt19HEwKhMHUoW2spump",
+    "symbol": "XStrategy",
+    "then": {
+     "reserve_usd": 26150.8271,
+     "price_usd": 0.00009847742314,
+     "as_of": "2026-12-08T03:28:44.532Z"
+    },
+    "now": {
+     "reserve_usd": 13133.581,
+     "price_usd": 0.000027126648379129928,
+     "trades_h1": 43,
+     "as_of": "2026-12-09T00:39:26.712Z"
+    },
+    "mint_now": {
+     "mint_authority": null,
+     "freeze_authority": null,
+     "slot": 479197130
+    },
+    "verdict": "faded",
+    "reasons": [
+     "Price down 72.5% since pass"
+    ],
+    "lines": [
+     {
+      "k": "liquidity",
+      "then": 26150.8271,
+      "now": 13133.581,
+      "change_pct": -49.777569367968475
+     },
+     {
+      "k": "price",
+      "then": 0.00009847742314,
+      "now": 0.000027126648379129928,
+      "change_pct": -72.45394171152768
+     }
+    ]
+   },
+   {
+    "pool": "NHPBcsPXtqVJ9bapm9U4meaKweX86uryxyaBM1qG3Yp",
+    "name": "Flokimas / SOL",
+    "token": "8euSAnEHb8TGUR2KiXN8jvSmKQJAMqqnJFs2TLPGpump",
+    "symbol": "Flokimas",
+    "then": {
+     "reserve_usd": 45958.893,
+     "price_usd": 0.0005083705211,
+     "as_of": "2026-12-08T03:28:44.532Z"
+    },
+    "now": {
+     "reserve_usd": 1447.5503,
+     "price_usd": 0.0000013528092038826486,
+     "trades_h1": 0,
+     "as_of": "2026-12-09T00:39:26.712Z"
+    },
+    "mint_now": {
+     "mint_authority": null,
+     "freeze_authority": null,
+     "slot": 479197130
+    },
+    "verdict": "faded",
+    "reasons": [
+     "Liquidity fell to 3.1% of pass-time level ($46.0k -> $1.4k)",
+     "Price down 99.7% since pass",
+     "No trades in the last hour"
+    ],
+    "lines": [
+     {
+      "k": "liquidity",
+      "then": 45958.893,
+      "now": 1447.5503,
+      "change_pct": -96.85033688692197
+     },
+     {
+      "k": "price",
+      "then": 0.0005083705211,
+      "now": 0.0000013528092038826486,
+      "change_pct": -99.73389306662482
+     }
+    ]
+   },
+   {
+    "pool": "GftYifYqwYeQp8paYbWWSjni7Byq9Ss4DnqvvQj6oC4a",
+    "name": "Poppy / SOL",
+    "token": "DaWb95DfaEGxaDCuhKzwkpKxpTByNuEC3MeqUb3ndbZ",
+    "symbol": "Poppy",
+    "then": {
+     "reserve_usd": 114133.7912,
+     "price_usd": 0.00006621339317,
+     "as_of": "2026-12-08T03:28:44.532Z"
+    },
+    "now": {
+     "reserve_usd": 115206.0377,
+     "price_usd": 0.0000662127517438584,
+     "trades_h1": 0,
+     "as_of": "2026-12-09T00:39:26.712Z"
+    },
+    "mint_now": {
+     "mint_authority": null,
+     "freeze_authority": null,
+     "slot": 479197130
+    },
+    "verdict": "faded",
+    "reasons": [
+     "No trades in the last hour"
+    ],
+    "lines": [
+     {
+      "k": "liquidity",
+      "then": 114133.7912,
+      "now": 115206.0377,
+      "change_pct": 0.93946454308265
+     },
+     {
+      "k": "price",
+      "then": 0.00006621339317,
+      "now": 0.0000662127517438584,
+      "change_pct": -0.0009687256775248198
+     }
+    ]
+   }
+  ],
+  "survived": 1
+ },
+ "sources": {
+  "coingecko": {
+   "base": "https://pro-api.coingecko.com/api/v3/onchain",
+   "plan": "pro",
+   "calls": 28
+  },
+  "solana": {
+   "rpc": "https://api.mainnet-beta.solana.com",
+   "calls": 2,
+   "slot": 479197092
+  }
+ },
+ "rules_hash": "7a1d264b8fd7",
+ "run_log": "data/runs/2026-12-09T0039Z.json",
+ "attribution": "Data provided by CoinGecko (https://www.coingecko.com/en/api)"
+}
