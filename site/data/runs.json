@@ -1,5 +1,20 @@
 [
  {
+  "run_id": "2026-12-13T0535Z",
+  "started_at": "2026-12-13T05:35:33.838Z",
+  "summary": {
+   "screened": 72,
+   "passed": 8,
+   "rejected": 64,
+   "flagged_passes": 3
+  },
+  "recheck": {
+   "of_run": "2026-12-12T0702Z",
+   "survived": 1,
+   "of": 3
+  }
+ },
+ {
   "run_id": "2026-12-12T0702Z",
   "started_at": "2026-12-12T07:02:23.800Z",
   "summary": {
